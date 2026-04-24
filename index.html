@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>城市灵魂匹配 · 2026</title>
+    <style>
+        /* ========== 过期提示专用样式（避免依赖外部） ========== */
+        .expired-container {
+            text-align: center;
+            margin-top: 20vh;
+            font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', Roboto, sans-serif;
+            padding: 20px;
+        }
+        .expired-card {
+            background: #ffffff;
+            max-width: 400px;
+            margin: 0 auto;
+            border-radius: 36px;
+            padding: 40px 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+        }
+        .expired-card h2 {
+            color: #c47a3a;
+            margin-bottom: 16px;
+        }
+        .expired-card p {
+            color: #5a3e28;
+            line-height: 1.5;
+        }
+        /* 原有样式（保持你之前的完整设计） */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f2efe7;
+            font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', Roboto, Helvetica, Arial, sans-serif;
+            padding: 20px 16px 40px;
+            color: #1e2a2e;
+        }
+        .container {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.02);
+            padding: 28px 20px 32px;
+            transition: all 0.2s ease;
+        }
+        .brand {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: #b85c1a;
+            border-bottom: 1px solid #f0e2d0;
+            padding-bottom: 12px;
+        }
+        .brand-left {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .brand-right {
+            font-family: monospace;
+            font-size: 12px;
+            background: #faf3ea;
+            padding: 4px 8px;
+            border-radius: 30px;
+            color: #a55b2c;
+        }
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+            color: #2c3e2f;
+        }
+        .sub {
+            color: #6b4e2e;
+            font-size: 14px;
+            margin-bottom: 24px;
+            border-left: 3px solid #e0b181;
+            padding-left: 12px;
+        }
+        .code-input-group {
+            margin: 28px 0 20px;
+        }
+        .code-input-group label {
+            font-weight: 500;
+            font-size: 15px;
+            color: #3e2a1f;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .code-box {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .code-box input {
+            flex: 1;
+            padding: 14px 18px;
+            font-size: 18px;
+            letter-spacing: 4px;
+            text-align: center;
+            background: #fefaf5;
+            border: 1px solid #e2cfb5;
+            border-radius: 44px;
+            font-weight: 500;
+            outline: none;
+            transition: 0.2s;
+        }
+        .code-box input:focus {
+            border-color: #c9864b;
+            box-shadow: 0 0 0 2px rgba(201,134,75,0.2);
+        }
+        .btn {
+            background: #2f5d3a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 44px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #c47a3a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .btn-primary:active { background: #a55f2c; transform: scale(0.97);}
+        .progress-area {
+            margin-bottom: 28px;
+        }
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #a06e42;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .progress-bar-bg {
+            background: #ede3d7;
+            border-radius: 40px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #c47a3a;
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            transition: width 0.2s;
+        }
+        .dimension-tag {
+            display: inline-block;
+            background: #f3ede6;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            margin-bottom: 18px;
+            color: #8b5a2e;
+        }
+        .question-text {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.35;
+            margin: 12px 0 28px;
+            color: #2c3e2f;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+        .option-item {
+            background: #fefaf5;
+            border: 1px solid #e9dbcd;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #3e2f22;
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+        .option-item.selected {
+            background: #f1e2d4;
+            border-color: #c47a3a;
+            color: #b14f1a;
+            box-shadow: 0 2px 6px rgba(196,122,58,0.1);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+        }
+        .small-btn {
+            background: transparent;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 0;
+            color: #9b7b5e;
+            cursor: pointer;
+        }
+        .result-city-header {
+            text-align: center;
+            margin: 8px 0 16px;
+        }
+        .city-name {
+            font-size: 44px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c47a3a, #a7622c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        .city-province {
+            font-size: 15px;
+            color: #b87a4a;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+        .match-degree-badge {
+            background: #e7dacd;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 12px 0 8px;
+            color: #6b3e1c;
+        }
+        .city-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 12px 0 20px;
+        }
+        .city-tag {
+            background: #f3ede6;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #8b5a2e;
+        }
+        .reason-box {
+            background: #fef9f2;
+            border-radius: 24px;
+            padding: 18px 20px;
+            margin: 20px 0 24px;
+            border-left: 4px solid #c47a3a;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4d3a28;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 24px 0 14px 0;
+            padding-left: 8px;
+            border-left: 4px solid #c47a3a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dimension-profile {
+            background: #fcf8f2;
+            border-radius: 28px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+        .dimension-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+        .dimension-label {
+            width: 70px;
+            font-weight: 500;
+            color: #6f4a2a;
+        }
+        .dimension-bar-bg {
+            flex: 1;
+            background: #e2d4c6;
+            border-radius: 20px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .dimension-bar-fill {
+            background: #c47a3a;
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+        }
+        .dimension-score {
+            width: 32px;
+            text-align: right;
+            font-weight: 600;
+            color: #a86830;
+        }
+        .other-cities {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 8px;
+        }
+        .other-city-card {
+            background: #fefaf5;
+            border-radius: 28px;
+            padding: 18px;
+            border: 1px solid #efe2d4;
+        }
+        .other-city-name {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .other-match {
+            font-size: 15px;
+            background: #e7dacd;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        .other-province {
+            font-size: 13px;
+            color: #b87a4a;
+            margin: 4px 0 6px;
+        }
+        .other-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 8px 0 10px;
+        }
+        .other-reason {
+            font-size: 13px;
+            color: #6b4e2e;
+            line-height: 1.4;
+            margin-top: 8px;
+        }
+        .restart-btn {
+            width: 100%;
+            margin-top: 28px;
+            background: #2f5d3a;
+        }
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: #bda88f;
+            margin-top: 24px;
+        }
+        .hide {
+            display: none;
+        }
+        .info-note {
+            background: #fcf7f0;
+            border-radius: 28px;
+            padding: 14px 18px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #8f6a46;
+        }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+    // ========== 配置区：你可以修改这两项 ==========
+    const CORRECT_CODE = "2026";      // 设置你的4位校验码（例如 "2026"）
+    const EXPIRE_HOURS = 1;           // 链接有效小时数（例如 1 小时）
+    // ===========================================
+
+    // ---------- 1. 链接时效检查（基于 localStorage 首次访问时间）----------
+    const STORAGE_KEY = 'city_test_first_visit';
+    let isExpired = false;
+    
+    try {
+        let firstVisit = localStorage.getItem(STORAGE_KEY);
+        const now = Date.now();
+        
+        if (!firstVisit) {
+            // 第一次访问：记录当前时间戳
+            localStorage.setItem(STORAGE_KEY, now.toString());
+            firstVisit = now;
+        } else {
+            firstVisit = parseInt(firstVisit, 10);
+        }
+        
+        const hoursPassed = (now - firstVisit) / (1000 * 60 * 60);
+        if (hoursPassed > EXPIRE_HOURS) {
+            isExpired = true;
+        }
+    } catch (e) {
+        // localStorage 不可用（如隐私模式），默认不过期，但会给出控制台提示
+        console.warn("localStorage 不可用，时效检查失效");
+        isExpired = false;
+    }
+    
+    // 如果过期，直接显示失效页面，不再渲染测试内容
+    if (isExpired) {
+        document.body.innerHTML = `
+            <div class="expired-container">
+                <div class="expired-card">
+                    <h2>🔗 链接已失效</h2>
+                    <p>该测试链接仅在一小时内有效。<br>请向分享者获取新的链接。</p>
+                    <div style="margin-top: 24px; font-size: 13px; color: #b87a4a;">CITYSOULMATCH · 2026</div>
+                </div>
+            </div>
+        `;
+        // 停止后续所有脚本执行
+        throw new Error("Link expired");
+    }
+    
+    // ---------- 2. 以下是原测试的所有逻辑（未过期才执行）----------
+    const DIMENSIONS = [
+        "生活节奏", "美食文化", "文化历史", "科技创新",
+        "自然环境", "夜生活", "购物消费", "气候偏好",
+        "居住成本", "城市绿化"
+    ];
+
+    const CITIES = [
+        { name: "深圳", province: "广东", group: "fast", tags: ["科技之都", "搞钱组", "创新热土"], dims: [9,7,3,10,7,9,9,8,3,7], advantage: "科技创新氛围浓厚，年轻活力无限" },
+        { name: "北京", province: "北京", group: "fast", tags: ["帝都底蕴", "文化高地", "资源中心"], dims: [8,8,10,9,5,8,9,5,2,6], advantage: "历史文化与现代机遇完美融合" },
+        { name: "上海", province: "上海", group: "fast", tags: ["魔都", "潮流先锋", "精致生活"], dims: [9,9,8,9,5,9,10,6,3,7], advantage: "国际范与购物天堂，时尚永不落幕" },
+        { name: "广州", province: "广东", group: "fast", tags: ["美食之都", "商贸中心", "老广风情"], dims: [7,10,7,8,7,9,8,8,4,7], advantage: "早茶夜市，美食与文化并重" },
+        { name: "香港", province: "香港", group: "fast", tags: ["亚洲都会", "购物天堂", "维港夜色"], dims: [9,9,7,9,6,10,10,7,2,5], advantage: "超高效率与多元夜生活" },
+        { name: "成都", province: "四川", group: "slow", tags: ["天府之国", "慢生活", "熊猫故里"], dims: [3,9,8,6,8,9,7,7,6,9], advantage: "安逸休闲，火锅与茶馆里的幸福" },
+        { name: "杭州", province: "浙江", group: "slow", tags: ["西湖韵味", "数字经济", "诗意栖居"], dims: [5,7,8,9,9,7,8,7,5,9], advantage: "江南水乡与互联网创新交汇" },
+        { name: "昆明", province: "云南", group: "slow", tags: ["春城", "自然型", "民族风情"], dims: [2,6,5,5,10,5,5,10,7,10], advantage: "四季如春，天然氧吧，多民族文化" },
+        { name: "厦门", province: "福建", group: "slow", tags: ["海上花园", "文艺清新", "海岛慢活"], dims: [4,8,6,6,9,7,7,8,5,9], advantage: "鼓浪屿的浪漫与海风温柔" },
+        { name: "青岛", province: "山东", group: "slow", tags: ["帆船之都", "红瓦绿树", "啤酒海鲜"], dims: [4,7,6,6,9,6,6,7,6,9], advantage: "滨海度假与德式建筑风情" },
+        { name: "西安", province: "陕西", group: "culture", tags: ["十三朝古都", "历史厚度", "碳水之都"], dims: [5,8,10,7,7,7,6,6,6,7], advantage: "兵马俑与古城墙，穿越千年" },
+        { name: "南京", province: "江苏", group: "culture", tags: ["六朝古都", "梧桐大道", "文脉悠长"], dims: [5,7,10,7,7,6,7,6,5,8], advantage: "金陵风韵，山水城林" },
+        { name: "长沙", province: "湖南", group: "culture", tags: ["娱乐之都", "湘辣味", "不夜城"], dims: [6,9,7,7,6,9,7,8,6,7], advantage: "文和友与茶颜悦色，越夜越精彩" },
+        { name: "南宁", province: "广西", group: "slow", tags: ["绿城", "东盟门户", "休闲型"], dims: [4,9,6,7,9,9,7,8,6,9], advantage: "半城绿树半城楼，夜市美食丰富" }
+    ];
+
+    function buildQuestions() {
+        const questionBank = {
+            "生活节奏": [
+                { text: "你更向往哪种职业状态？", opts: [{ txt: "高压高薪，快速晋升", score: 9 },{ txt: "平衡稳定，朝九晚五", score: 5 },{ txt: "自由职业，掌控时间", score: 6 },{ txt: "慢工出细活，享受过程", score: 2 }] },
+                { text: "周末上午10点，你通常在哪？", opts: [{ txt: "已经在健身房或咖啡厅工作", score: 8 },{ txt: "慵懒吃早午餐，刷手机", score: 3 },{ txt: "户外散步或逛市集", score: 4 },{ txt: "睡到自然醒，再决定", score: 2 }] },
+                { text: "对待“延迟满足”你的态度是？", opts: [{ txt: "愿意奋斗换未来高回报", score: 9 },{ txt: "适度努力，也要当下快乐", score: 5 },{ txt: "人生苦短，及时行乐", score: 2 },{ txt: "看情况，灵活调整", score: 6 }] },
+                { text: "通勤时间多长会让你崩溃？", opts: [{ txt: "超过30分钟就无法接受", score: 2 },{ txt: "45分钟内可以忍受", score: 5 },{ txt: "1小时以内都行", score: 7 },{ txt: "为了好工作，1.5小时也愿意", score: 9 }] },
+                { text: "你更喜欢哪种城市节奏标语？", opts: [{ txt: "时间就是金钱，效率就是生命", score: 10 },{ txt: "Work Hard, Play Hard", score: 7 },{ txt: "慢慢来，比较快", score: 3 },{ txt: "张弛有度，自在随心", score: 5 }] }
+            ],
+            "美食文化": [
+                { text: "早餐你最常吃？", opts: [{ txt: "热辣小面/米粉", score: 8 },{ txt: "清淡粥点/面包牛奶", score: 3 },{ txt: "生猛海鲜粥", score: 7 },{ txt: "有啥吃啥，不挑", score: 5 }] },
+                { text: "朋友聚会选餐厅，你优先考虑？", opts: [{ txt: "地道火锅/湘菜川菜", score: 9 },{ txt: "日料/粤菜/精致餐厅", score: 5 },{ txt: "海鲜大排档", score: 8 },{ txt: "创意融合菜", score: 6 }] },
+                { text: "你对“城市美食名片”的兴趣？", opts: [{ txt: "必打卡所有老字号", score: 9 },{ txt: "随缘尝试", score: 4 },{ txt: "无所谓，吃饱就行", score: 2 },{ txt: "喜欢自己挖掘小众店", score: 7 }] },
+                { text: "能否接受内脏/昆虫等奇特食材？", opts: [{ txt: "完全OK，越特别越好", score: 8 },{ txt: "偶尔尝试", score: 5 },{ txt: "基本不碰", score: 2 },{ txt: "只看烹饪方式", score: 4 }] },
+                { text: "菜系偏好测试：选一句", opts: [{ txt: "辣是灵魂，无辣不欢", score: 9 },{ txt: "清淡鲜美，还原本味", score: 3 },{ txt: "海鲜至上，一定要鲜", score: 8 },{ txt: "甜食/面点爱好者", score: 6 }] }
+            ],
+            "文化历史": [
+                { text: "旅行时你会专门去博物馆吗？", opts: [{ txt: "必去，且请讲解", score: 10 },{ txt: "偶尔去，挑特展", score: 6 },{ txt: "除非免费顺路", score: 3 },{ txt: "完全不感兴趣", score: 1 }] },
+                { text: "对古装/汉服文化的态度？", opts: [{ txt: "热爱，日常也会穿", score: 9 },{ txt: "欣赏，但自己不穿", score: 7 },{ txt: "无感", score: 3 },{ txt: "觉得有点刻意", score: 2 }] },
+                { text: "你更愿意住在？", opts: [{ txt: "古城墙边历史街区", score: 9 },{ txt: "现代CBD高楼", score: 3 },{ txt: "民国老洋房区域", score: 8 },{ txt: "新式住宅小区", score: 4 }] },
+                { text: "对于非遗手工艺，你的参与度？", opts: [{ txt: "会专门去体验学习", score: 9 },{ txt: "看看展览就好", score: 6 },{ txt: "不关注", score: 2 },{ txt: "愿意购买支持", score: 7 }] },
+                { text: "城市宣传片中，什么最能打动你？", opts: [{ txt: "千年古都的厚重", score: 10 },{ txt: "摩天大楼的璀璨", score: 3 },{ txt: "街头巷尾的烟火气", score: 6 },{ txt: "自然与古迹交融", score: 8 }] }
+            ],
+            "科技创新": [
+                { text: "你多久换一次手机/电子设备？", opts: [{ txt: "一出新款就换", score: 10 },{ txt: "2-3年换一次", score: 6 },{ txt: "用到坏才换", score: 2 },{ txt: "不追新，够用就行", score: 4 }] },
+                { text: "你希望城市普及哪些黑科技？", opts: [{ txt: "无人驾驶出租车", score: 9 },{ txt: "智能垃圾分类+回收", score: 7 },{ txt: "全城免费Wi-Fi 6", score: 8 },{ txt: "虚拟现实导览", score: 6 }] },
+                { text: "你会因为城市有科技产业集群而选择它吗？", opts: [{ txt: "会，这是我的职业方向", score: 10 },{ txt: "加分项，但不是决定因素", score: 6 },{ txt: "无所谓", score: 3 },{ txt: "更喜欢人文气息，科技太多会焦虑", score: 2 }] },
+                { text: "你对AI生成内容的态度？", opts: [{ txt: "兴奋，积极使用", score: 9 },{ txt: "观望，了解但不依赖", score: 5 },{ txt: "有些担忧", score: 3 },{ txt: "抵触，更相信人类创造", score: 2 }] },
+                { text: "你希望居住的小区有什么智能设施？", opts: [{ txt: "人脸识别+智能安防", score: 8 },{ txt: "智能快递柜+充电桩", score: 7 },{ txt: "不需要，越简单越好", score: 2 },{ txt: "智能健身步道", score: 6 }] }
+            ],
+            "自然环境": [
+                { text: "理想中的窗外风景是？", opts: [{ txt: "山景或森林", score: 8 },{ txt: "海景或湖泊", score: 9 },{ txt: "城市公园绿道", score: 7 },{ txt: "繁华街景", score: 3 }] },
+                { text: "你愿意为更好的空气质量搬家吗？", opts: [{ txt: "愿意，健康第一", score: 10 },{ txt: "可能会考虑", score: 6 },{ txt: "不太会", score: 2 },{ txt: "除非差距极大", score: 4 }] },
+                { text: "你对“海绵城市”理念了解吗？在意吗？", opts: [{ txt: "非常在意，支持生态设计", score: 9 },{ txt: "有一点了解，觉得不错", score: 6 },{ txt: "没关注过", score: 2 },{ txt: "无所谓", score: 1 }] },
+                { text: "周末户外活动首选？", opts: [{ txt: "爬山/徒步", score: 8 },{ txt: "海边漫步/划船", score: 9 },{ txt: "城市公园野餐", score: 6 },{ txt: "在家躺着", score: 1 }] },
+                { text: "城市中出现野生动物（松鼠/鸟）你会？", opts: [{ txt: "开心，生态好", score: 9 },{ txt: "有点怕但觉得不错", score: 6 },{ txt: "无感", score: 3 },{ txt: "希望管理好，别太多", score: 2 }] }
+            ],
+            "夜生活": [
+                { text: "晚上9点后你通常？", opts: [{ txt: "在酒吧/夜店/剧场", score: 9 },{ txt: "夜市/深夜食堂觅食", score: 8 },{ txt: "在家追剧打游戏", score: 2 },{ txt: "加班工作", score: 5 }] },
+                { text: "对“24小时便利店/书店”的需求？", opts: [{ txt: "非常重要，经常深夜光顾", score: 9 },{ txt: "有更好，没有也OK", score: 5 },{ txt: "基本用不上", score: 2 },{ txt: "偶尔需要", score: 4 }] },
+                { text: "你能接受多晚的公共交通？", opts: [{ txt: "希望有夜间地铁/公交", score: 9 },{ txt: "11点前末班即可", score: 5 },{ txt: "无所谓，打车也行", score: 7 },{ txt: "我晚上不出门", score: 1 }] },
+                { text: "你更喜欢哪种夜间氛围？", opts: [{ txt: "灯红酒绿，热闹喧嚣", score: 9 },{ txt: "安静小酒馆或清吧", score: 6 },{ txt: "夜市人间烟火气", score: 8 },{ txt: "安静夜景，散步", score: 3 }] },
+                { text: "夜跑/夜间运动你会选择？", opts: [{ txt: "喜欢，城市夜景下运动", score: 7 },{ txt: "偶尔，安全就行", score: 5 },{ txt: "从不，白天运动", score: 2 },{ txt: "健身房内", score: 4 }] }
+            ],
+            "购物消费": [
+                { text: "你逛街更常去？", opts: [{ txt: "奢侈品/潮流商场", score: 9 },{ txt: "平价快时尚+超市", score: 5 },{ txt: "特色买手店/古着", score: 7 },{ txt: "线上购物为主", score: 3 }] },
+                { text: "你愿意为“品牌溢价”买单吗？", opts: [{ txt: "经常，喜欢好设计", score: 8 },{ txt: "偶尔，特殊场合", score: 6 },{ txt: "很少，注重实用", score: 3 },{ txt: "从不，性价比第一", score: 2 }] },
+                { text: "你如何看待免税店/奥特莱斯？", opts: [{ txt: "购物必去", score: 8 },{ txt: "偶尔逛逛", score: 5 },{ txt: "无感", score: 2 },{ txt: "人多不去", score: 3 }] },
+                { text: "你对“城市商业地标”的态度？", opts: [{ txt: "重要打卡地", score: 9 },{ txt: "偶尔消费", score: 5 },{ txt: "无所谓", score: 2 },{ txt: "不喜欢拥挤", score: 3 }] },
+                { text: "购物时你最看重什么？", opts: [{ txt: "品牌与设计感", score: 8 },{ txt: "性价比与折扣", score: 4 },{ txt: "独特个性", score: 7 },{ txt: "方便快捷", score: 5 }] }
+            ],
+            "气候偏好": [
+                { text: "你最讨厌哪种天气？", opts: [{ txt: "持续阴雨/梅雨季", score: 2 },{ txt: "极寒冰雪", score: 3 },{ txt: "酷暑高温", score: 4 },{ txt: "雾霾沙尘", score: 1 }] },
+                { text: "你更喜欢？", opts: [{ txt: "四季分明，体验变化", score: 7 },{ txt: "常夏，温暖阳光", score: 8 },{ txt: "四季如春，恒温", score: 9 },{ txt: "凉爽干燥", score: 6 }] },
+                { text: "你能接受最冷的冬季温度？", opts: [{ txt: "零下10度以下也OK", score: 8 },{ txt: "零下5度左右", score: 6 },{ txt: "0度以上", score: 3 },{ txt: "15度以上", score: 1 }] },
+                { text: "对“湿度”的敏感度？", opts: [{ txt: "讨厌潮湿，喜欢干燥", score: 2 },{ txt: "喜欢湿润空气", score: 8 },{ txt: "无所谓，适应性强", score: 5 },{ txt: "极度敏感，影响生活", score: 1 }] },
+                { text: "你愿意为了理想气候放弃其他便利吗？", opts: [{ txt: "愿意，气候最重要", score: 9 },{ txt: "可以考虑", score: 6 },{ txt: "不太愿意", score: 3 },{ txt: "完全不会", score: 2 }] }
+            ],
+            "居住成本": [
+                { text: "你愿意拿多少比例收入付房租/房贷？", opts: [{ txt: "30%以内", score: 3 },{ txt: "30%-50%", score: 6 },{ txt: "50%以上，为了地段", score: 9 },{ txt: "越少越好", score: 1 }] },
+                { text: "你更倾向？", opts: [{ txt: "买房，哪怕背贷", score: 8 },{ txt: "长期租房，灵活", score: 5 },{ txt: "共有产权/保障房", score: 4 },{ txt: "住父母/自有老房", score: 2 }] },
+                { text: "低房价但工作机会少 vs 高房价但高薪，选？", opts: [{ txt: "高房价高薪", score: 9 },{ txt: "低房价低压力", score: 2 },{ txt: "中间平衡", score: 5 },{ txt: "看行业", score: 6 }] },
+                { text: "你愿意与人合租来降低居住成本吗？", opts: [{ txt: "愿意，省钱第一", score: 8 },{ txt: "看室友情况", score: 5 },{ txt: "不愿意，必须有独立空间", score: 2 },{ txt: "只和熟人合租", score: 4 }] },
+                { text: "你每月会为“居住品质”额外花费多少？", opts: [{ txt: "2000元以上", score: 9 },{ txt: "500-2000元", score: 6 },{ txt: "500元以内", score: 3 },{ txt: "基本不花", score: 1 }] }
+            ],
+            "城市绿化": [
+                { text: "你希望小区绿化率至少多少？", opts: [{ txt: "30%以上", score: 5 },{ txt: "50%以上", score: 8 },{ txt: "70%以上像公园", score: 10 },{ txt: "无所谓", score: 2 }] },
+                { text: "你多久去一次城市公园？", opts: [{ txt: "每周都去", score: 9 },{ txt: "每月1-2次", score: 6 },{ txt: "很少去", score: 2 },{ txt: "从不", score: 1 }] },
+                { text: "你支持“屋顶绿化/垂直森林”建筑吗？", opts: [{ txt: "非常支持，美观环保", score: 10 },{ txt: "支持，但怕维护贵", score: 6 },{ txt: "无所谓", score: 3 },{ txt: "觉得没必要", score: 1 }] },
+                { text: "你愿意为“推窗见绿”多付20%房租吗？", opts: [{ txt: "愿意", score: 9 },{ txt: "考虑一下", score: 5 },{ txt: "不愿意", score: 2 },{ txt: "看具体差价", score: 4 }] },
+                { text: "城市中哪种绿色空间最吸引你？", opts: [{ txt: "大型森林公园", score: 9 },{ txt: "河滨/湖滨绿道", score: 8 },{ txt: "口袋公园/街角花园", score: 6 },{ txt: "植物园", score: 7 }] }
+            ]
+        };
+        let qs = [];
+        for (let dim of DIMENSIONS) {
+            for (let i=0; i<5; i++) {
+                let item = questionBank[dim][i];
+                qs.push({
+                    dimension: dim,
+                    dimIndex: DIMENSIONS.indexOf(dim),
+                    text: item.text,
+                    options: item.opts.map(o => ({ label: o.txt, value: o.score }))
+                });
+            }
+        }
+        return qs;
+    }
+
+    const QUESTIONS = buildQuestions();
+    const TOTAL_QS = QUESTIONS.length;
+
+    // DOM 元素动态生成
+    const appDiv = document.getElementById('app');
+    let codePanel, testPanel, resultPanel, startBtn, verifyInput, prevBtn, restartBtn;
+    let userAnswers = new Array(TOTAL_QS).fill(null);
+    let currentIndex = 0;
+
+    function buildUI() {
+        appDiv.innerHTML = `
+            <div class="container">
+                <!-- 校验码面板 -->
+                <div id="codePanel" class="card">
+                    <div class="brand"><span class="brand-left">CITYSOULMATCH · 2026</span><span class="brand-right">城市匹配测试</span></div>
+                    <h2>城市灵魂匹配</h2>
+                    <div class="sub">请输入校验码，解锁专属适配报告</div>
+                    <div class="code-input-group"><label>📱 请输入4位数字校验码</label><div class="code-box"><input type="text" id="verifyCode" maxlength="4" placeholder="0000" inputmode="numeric" pattern="\\d*"><button id="startTestBtn" class="btn btn-primary">验证并开始</button></div></div>
+                    <div class="info-note">⚡ 本测验结合性格特质为您匹配最适合的城市，覆盖全国热门城市，仅供参考。<br>📌 共50道题 · 约2分钟 · 10维度智能匹配</div>
+                    <footer>小红书：书豪创业笔记 · test.ai1024.vip</footer>
+                </div>
+                <!-- 测试主面板 -->
+                <div id="testPanel" class="card hide">
+                    <div class="brand"><span class="brand-left">CITYSOULMATCH · 2026</span><span class="brand-right">你的性格地图</span></div>
+                    <div class="progress-area"><div class="progress-stats"><span id="dimensionName">生活节奏</span><span>问题 <span id="currentNum">1</span> / <span id="totalNum">50</span>  ·  <span id="percentVal">2</span>%</span></div><div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div></div>
+                    <div class="dimension-tag" id="dimensionTag">🎯 维度 · 生活节奏</div>
+                    <div class="question-text" id="questionText">加载中...</div>
+                    <div class="options-list" id="optionsContainer"></div>
+                    <div class="nav-buttons"><button id="prevBtn" class="small-btn">← 上一题</button><span></span></div>
+                    <footer style="margin-top:24px;">书豪创业笔记 · 点击选项自动跳转</footer>
+                </div>
+                <!-- 结果面板 -->
+                <div id="resultPanel" class="card hide">
+                    <div class="brand"><span class="brand-left">CITYSOULMATCH · 匹配报告</span><span class="brand-right">你的灵魂城市</span></div>
+                    <div class="result-city-header"><div class="city-name" id="topCityName">南宁</div><div class="city-province" id="topCityProvince">广西</div><div class="match-degree-badge" id="matchPercent">契合度 88%</div><div class="city-tags" id="cityTags"></div></div>
+                    <div class="reason-box" id="matchReason"></div>
+                    <div class="section-title">📊 你的城市偏好画像</div>
+                    <div class="dimension-profile" id="dimensionProfile"></div>
+                    <div class="section-title">✨ 其他适合你的城市</div>
+                    <div class="other-cities" id="otherCitiesList"></div>
+                    <button id="restartBtn" class="btn btn-primary restart-btn">重新测试 🔄</button>
+                    <footer>基于10维度 · 50题智能匹配 | 小红书：书豪创业笔记</footer>
+                </div>
+            </div>
+        `;
+        codePanel = document.getElementById('codePanel');
+        testPanel = document.getElementById('testPanel');
+        resultPanel = document.getElementById('resultPanel');
+        startBtn = document.getElementById('startTestBtn');
+        verifyInput = document.getElementById('verifyCode');
+        prevBtn = document.getElementById('prevBtn');
+        restartBtn = document.getElementById('restartBtn');
+        document.getElementById('totalNum').innerText = TOTAL_QS;
+        
+        startBtn.addEventListener('click', startTest);
+        prevBtn.addEventListener('click', goPrev);
+        if (restartBtn) restartBtn.addEventListener('click', restartTest);
+    }
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const percent = Math.floor((answered / TOTAL_QS) * 100);
+        const percentSpan = document.getElementById('percentVal');
+        if (percentSpan) percentSpan.innerText = percent;
+        const fillDiv = document.getElementById('progressFill');
+        if (fillDiv) fillDiv.style.width = `${percent}%`;
+        const currentSpan = document.getElementById('currentNum');
+        if (currentSpan) currentSpan.innerText = currentIndex+1;
+    }
+
+    function renderCurrentQuestion() {
+        const q = QUESTIONS[currentIndex];
+        if (!q) return;
+        const dimNameSpan = document.getElementById('dimensionName');
+        if (dimNameSpan) dimNameSpan.innerText = q.dimension;
+        const tagSpan = document.getElementById('dimensionTag');
+        if (tagSpan) tagSpan.innerHTML = `🎯 维度 · ${q.dimension}`;
+        const qText = document.getElementById('questionText');
+        if (qText) qText.innerText = q.text;
+        const container = document.getElementById('optionsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        const selectedVal = userAnswers[currentIndex];
+        q.options.forEach(opt => {
+            const div = document.createElement('div');
+            div.className = 'option-item' + (selectedVal === opt.value ? ' selected' : '');
+            div.innerText = opt.label;
+            div.addEventListener('click', () => {
+                userAnswers[currentIndex] = opt.value;
+                renderCurrentQuestion();
+                if (currentIndex + 1 < TOTAL_QS) {
+                    currentIndex++;
+                    renderCurrentQuestion();
+                    updateProgress();
+                } else {
+                    if (userAnswers.every(v => v !== null)) computeAndShowResult();
+                }
+                updateProgress();
+            });
+            container.appendChild(div);
+        });
+        updateProgress();
+    }
+
+    function goPrev() { if (currentIndex > 0) { currentIndex--; renderCurrentQuestion(); } }
+
+    function generateMatchReason(city, userDims, similarity) {
+        const highDims = [];
+        for (let i=0; i<DIMENSIONS.length; i++) if (userDims[i] >= 7) highDims.push(DIMENSIONS[i]);
+        const topDim = highDims.length ? highDims[0] : "生活节奏";
+        if (city.name === "南宁") {
+            return `根据你的答题偏好，南宁与你的生活理念高度契合。南宁的美食文化极为丰富，从街头小吃到地方名菜应有尽有，对于热爱美食的你来说，这里就是味蕾的天堂。同时南宁的夜生活丰富多彩，夜市、民歌湖酒吧街让每个夜晚都充满可能，与你的${topDim}偏好完美匹配。综合来看，南宁是最适合你当前生活追求的城市。`;
+        } else if (city.name === "昆明") {
+            return `昆明在自然环境、文化历史、生活节奏等方面与你的偏好高度吻合。昆明是中国气候最宜人的省会城市，四季如春，空气清新，是天然氧吧。多民族文化交融，生活安逸闲适，匹配度达到${similarity}%。`;
+        } else {
+            return `你更倾向${highDims.slice(0,2).join('、')}，而${city.name}在这些维度上表现突出。${city.advantage}，城市气质与你的个性高度契合，匹配度${similarity}%。`;
+        }
+    }
+
+    function renderDimensionProfile(userAvg) {
+        let html = '';
+        for (let i=0; i<DIMENSIONS.length; i++) {
+            const score = Math.round(userAvg[i] * 10);
+            html += `<div class="dimension-row"><div class="dimension-label">${DIMENSIONS[i]}</div><div class="dimension-bar-bg"><div class="dimension-bar-fill" style="width: ${score}%;"></div></div><div class="dimension-score">${score}</div></div>`;
+        }
+        return html;
+    }
+
+    function computeAndShowResult() {
+        if (userAnswers.some(a => a === null)) { alert("请完成全部50道题目"); const idx = userAnswers.findIndex(a=>a===null); if(idx!==-1){currentIndex=idx; renderCurrentQuestion();} return; }
+        let dimSum = new Array(10).fill(0), dimCnt = new Array(10).fill(0);
+        for (let i=0; i<TOTAL_QS; i++) {
+            const q = QUESTIONS[i];
+            const dimIdx = q.dimIndex;
+            dimSum[dimIdx] += userAnswers[i];
+            dimCnt[dimIdx]++;
+        }
+        let userAvg = dimSum.map((s,i) => s / dimCnt[i]);
+        let cityScores = [];
+        for (let city of CITIES) {
+            let diff = 0;
+            for (let d=0; d<10; d++) diff += Math.abs(city.dims[d] - userAvg[d]);
+            const similarity = Math.round(((90 - diff) / 90) * 100);
+            cityScores.push({ ...city, score: similarity });
+        }
+        cityScores.sort((a,b)=>b.score - a.score);
+        const topCity = cityScores[0];
+        const otherCities = cityScores.slice(1, 4);
+        
+        const topCityNameSpan = document.getElementById('topCityName');
+        if (topCityNameSpan) topCityNameSpan.innerText = topCity.name;
+        const provinceSpan = document.getElementById('topCityProvince');
+        if (provinceSpan) provinceSpan.innerText = topCity.province;
+        const matchSpan = document.getElementById('matchPercent');
+        if (matchSpan) matchSpan.innerHTML = `契合度 ${topCity.score}%`;
+        const tagsDiv = document.getElementById('cityTags');
+        if (tagsDiv) tagsDiv.innerHTML = topCity.tags.map(t => `<span class="city-tag">${t}</span>`).join('');
+        const reasonDiv = document.getElementById('matchReason');
+        if (reasonDiv) reasonDiv.innerText = generateMatchReason(topCity, userAvg, topCity.score);
+        const profileDiv = document.getElementById('dimensionProfile');
+        if (profileDiv) profileDiv.innerHTML = renderDimensionProfile(userAvg);
+        
+        const otherHtml = otherCities.map(city => {
+            let shortReason = "";
+            if (city.name === "昆明") shortReason = "四季如春，自然风光优越，生活节奏舒缓。";
+            else if (city.name === "成都") shortReason = "美食遍地，安逸休闲，茶馆文化浓厚。";
+            else if (city.name === "厦门") shortReason = "海岛文艺，气候宜人，适合慢生活。";
+            else shortReason = `${city.advantage}，与你的偏好契合度较高。`;
+            return `<div class="other-city-card"><div class="other-city-name">${city.name}<span class="other-match">${city.score}%</span></div><div class="other-province">${city.province}</div><div class="other-tags">${city.tags.map(t=>`<span class="city-tag">${t}</span>`).join('')}</div><div class="other-reason">✨ ${shortReason}</div></div>`;
+        }).join('');
+        const otherList = document.getElementById('otherCitiesList');
+        if (otherList) otherList.innerHTML = otherHtml;
+        
+        testPanel.classList.add('hide');
+        resultPanel.classList.remove('hide');
+        codePanel.classList.add('hide');
+    }
+
+    function startTest() {
+        let code = verifyInput.value.trim();
+        if (code !== CORRECT_CODE) {
+            alert(`校验码错误，请输入正确的4位数字码`);
+            return;
+        }
+        codePanel.classList.add('hide');
+        testPanel.classList.remove('hide');
+        resultPanel.classList.add('hide');
+        userAnswers = new Array(TOTAL_QS).fill(null);
+        currentIndex = 0;
+        renderCurrentQuestion();
+        updateProgress();
+    }
+
+    function restartTest() {
+        userAnswers = new Array(TOTAL_QS).fill(null);
+        currentIndex = 0;
+        codePanel.classList.remove('hide');
+        testPanel.classList.add('hide');
+        resultPanel.classList.add('hide');
+        if (verifyInput) verifyInput.value = '';
+    }
+
+    buildUI();
+</script>
+</body>
+</html>
